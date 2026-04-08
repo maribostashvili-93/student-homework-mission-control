@@ -23,6 +23,7 @@ const helpDrawer = document.querySelector("#help-drawer");
 const drawerBackdrop = document.querySelector("#drawer-backdrop");
 const repoTitle = document.querySelector("#repo-title");
 const repoText = document.querySelector("#repo-text");
+const upcomingList = document.querySelector("#upcoming-list");
 
 heroWelcome.textContent = course.welcome;
 repoTitle.textContent = repoGuide.title;
@@ -71,6 +72,26 @@ function renderResources() {
           <a href="${resource.link}" target="${
             resource.link.startsWith("http") ? "_blank" : "_self"
           }" rel="noreferrer">გახსნა</a>
+        </article>
+      `
+    )
+    .join("");
+}
+
+function renderUpcoming() {
+  const upcoming = missions
+    .filter((mission) => mission.status !== "დასრულებული")
+    .slice(0, 4);
+
+  upcomingList.innerHTML = upcoming
+    .map(
+      (mission) => `
+        <article class="upcoming-item">
+          <div class="upcoming-date">${mission.dueDate}</div>
+          <div class="upcoming-copy">
+            <strong>${mission.title}</strong>
+            <span>${mission.status} • ${mission.difficulty}</span>
+          </div>
         </article>
       `
     )
@@ -253,6 +274,7 @@ drawerBackdrop.addEventListener("click", () => toggleDrawer(false));
 renderOnboarding();
 renderHelp();
 renderResources();
+renderUpcoming();
 renderProgress();
 renderMissions();
 renderQuizzes();

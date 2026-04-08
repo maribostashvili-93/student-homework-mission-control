@@ -13,8 +13,8 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <div class="page-shell">
-      <header class="site-header" id="home">
+    <div class="dashboard-shell">
+      <aside class="sidebar">
         <div class="brand-mark">
           <span class="brand-icon">MC</span>
           <div>
@@ -23,7 +23,8 @@
           </div>
         </div>
 
-        <nav class="top-nav">
+        <nav class="sidebar-nav">
+          <a href="#home" class="active">მთავარი</a>
           <a href="#missions">მისიები</a>
           <a href="#help">დახმარება</a>
           <a href="#quiz-zone">ქვიზები</a>
@@ -31,191 +32,170 @@
           <a href="#progress">პროგრესი</a>
         </nav>
 
-        <div class="header-actions">
-          <span class="status-pill live">კურსი აქტიურია</span>
-          <button class="ghost-button" type="button" id="help-toggle">
-            სწრაფი დახმარება
-          </button>
-        </div>
-      </header>
+        <article class="sidebar-card">
+          <p class="eyebrow">პირველი სტარტი</p>
+          <h2>რა გააკეთო ჯერ</h2>
+          <ul id="onboarding-list"></ul>
+        </article>
+      </aside>
 
-      <main class="main-content">
-        <section class="hero-panel">
+      <main class="content-panel">
+        <header class="topbar" id="home">
+          <div class="search-wrap">
+            <input
+              type="search"
+              id="mission-search"
+              placeholder="იპოვე მისია ან თემა"
+            />
+          </div>
+          <div class="topbar-actions">
+            <label class="filter-field">
+              <span>სტატუსი</span>
+              <select id="mission-filter">
+                <option value="all">ყველა</option>
+                <option value="დასრულებული">დასრულებული</option>
+                <option value="მუშაობაში">მუშაობაში</option>
+                <option value="მოლოდინში">მოლოდინში</option>
+              </select>
+            </label>
+            <button class="ghost-button" type="button" id="help-toggle">
+              სწრაფი დახმარება
+            </button>
+          </div>
+        </header>
+
+        <section class="hero-strip">
           <div class="hero-copy">
-            <p class="eyebrow">HTML / CSS Launch Control</p>
-            <h2>დავალებების პლატფორმა, რომელიც მართლა პროდუქტს ჰგავს.</h2>
+            <p class="eyebrow">My Missions</p>
+            <h2>დავალებების პლატფორმა სტუდენტებისთვის</h2>
             <p class="hero-text" id="hero-welcome"></p>
             <div class="hero-actions">
-              <a class="primary-button" href="#missions">მისიების გახსნა</a>
-              <a class="secondary-button" href="#repo-guide">რეპოს ნახვა</a>
-            </div>
-            <div class="hero-badges">
-              <span>GitHub ბმულები</span>
-              <span>დეტალური აღწერები</span>
-              <span>ქვიზები</span>
-              <span>სტუდენტური დახმარება</span>
+              <a class="primary-button" href="#missions">მისიების ნახვა</a>
+              <a class="secondary-button" href="#resources">სასწავლო ფაილები</a>
             </div>
           </div>
-
-          <div class="hero-side">
-            <article class="hero-card hero-card-primary">
-              <p class="eyebrow">მისიის ტრეკერი</p>
+          <div class="hero-mini">
+            <div class="mini-progress">
+              <span>პროგრესი</span>
               <strong id="hero-progress-text">0 / 0 დასრულებული</strong>
-              <div class="progress-track large">
-                <span id="hero-progress-bar"></span>
-              </div>
-              <div class="orbit-points">
-                <span>HTML</span>
-                <span>GitHub</span>
-                <span>Projects</span>
-              </div>
-            </article>
-
-            <article class="hero-card hero-card-secondary">
-              <p class="eyebrow">სწრაფი სტარტი</p>
-              <h3>პირველად ხარ აქ?</h3>
-              <ul id="onboarding-list"></ul>
-            </article>
-          </div>
-        </section>
-
-        <section class="repo-banner" id="repo-guide">
-          <div class="repo-copy">
-            <p class="eyebrow">Repository</p>
-            <h2 id="repo-title"></h2>
-            <p id="repo-text"></p>
-          </div>
-          <div class="repo-actions">
-            <a class="secondary-button" href="README.md">README</a>
-            <a
-              class="primary-button"
-              href="https://github.com/maribostashvili-93/student-homework-mission-control"
-              target="_blank"
-              rel="noreferrer"
-            >
-              GitHub Repo
-            </a>
-          </div>
-        </section>
-
-        <section class="overview-grid" id="progress">
-          <article class="metric-card">
-            <p class="eyebrow">დასრულებული</p>
-            <h3 id="completed-count">0</h3>
-            <p>უკვე დახურული მისია</p>
-          </article>
-          <article class="metric-card">
-            <p class="eyebrow">აქტიური</p>
-            <h3 id="pending-count">0</h3>
-            <p>ჯერ კიდევ შესასრულებელი ამოცანა</p>
-          </article>
-          <article class="metric-card">
-            <p class="eyebrow">ფოკუსი</p>
-            <h3 id="active-track">ვარჯიში</h3>
-            <p>ახლა ყველაზე მნიშვნელოვანი მიმართულება</p>
-          </article>
-          <article class="metric-card">
-            <p class="eyebrow">მარშრუტი</p>
-            <div class="badge-row">
-              <span>01</span>
-              <span>04</span>
-              <span>06</span>
             </div>
-            <p>პირველი ნაბიჯიდან ფინალურ პროექტამდე</p>
-          </article>
+            <div class="progress-track large">
+              <span id="hero-progress-bar"></span>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-block" id="progress">
+          <div class="overview-grid">
+            <article class="metric-card">
+              <p class="eyebrow">დასრულებული</p>
+              <h3 id="completed-count">0</h3>
+              <p>უკვე ჩაბარებული დავალება</p>
+            </article>
+            <article class="metric-card">
+              <p class="eyebrow">აქტიური</p>
+              <h3 id="pending-count">0</h3>
+              <p>ჯერ კიდევ შესასრულებელი მისია</p>
+            </article>
+            <article class="metric-card">
+              <p class="eyebrow">ფოკუსი</p>
+              <h3 id="active-track">ვარჯიში</h3>
+              <p>ახლა მიმდინარე მიმართულება</p>
+            </article>
+          </div>
         </section>
 
         <section class="section-block" id="missions">
           <div class="section-heading">
             <div>
-              <p class="eyebrow">დავალებები</p>
-              <h2>მისიის დაფა</h2>
-            </div>
-            <div class="mission-tools">
-              <label class="search-field">
-                <span>ძებნა</span>
-                <input
-                  type="search"
-                  id="mission-search"
-                  placeholder="იპოვე მისია ან თემა"
-                />
-              </label>
-              <label class="filter-field">
-                <span>ფილტრი</span>
-                <select id="mission-filter">
-                  <option value="all">ყველა სტატუსი</option>
-                  <option value="დასრულებული">დასრულებული</option>
-                  <option value="მუშაობაში">მუშაობაში</option>
-                  <option value="მოლოდინში">მოლოდინში</option>
-                </select>
-              </label>
+              <p class="eyebrow">კურსები / დავალებები</p>
+              <h2>მისიის ბარათები</h2>
             </div>
           </div>
           <div class="mission-grid" id="mission-grid"></div>
         </section>
 
-        <section class="section-block support-layout" id="help">
-          <div class="help-column">
-            <div class="section-heading left">
-              <div>
-                <p class="eyebrow">მხარდაჭერა</p>
-                <h2>დახმარების ცენტრი</h2>
-              </div>
-            </div>
-            <div class="accordion-list" id="help-accordion"></div>
-            <article class="mentor-note" id="mentor-note">
-              <p class="eyebrow">მენტორის შენიშვნა</p>
-              <h3>პროგრესი მნიშვნელოვანია, არა იდეალური კოდი პირველივე ცდაზე.</h3>
-              <p>
-                თუ რაღაც არ გამოდის, ჯერ path-ები, tag-ები და ფაილის სახელები
-                გადაამოწმე. დამწყების ყველაზე ხშირი შეცდომები ზუსტად აქ ხდება.
-              </p>
-            </article>
-          </div>
-
-          <aside class="support-column">
-            <article class="support-panel">
-              <p class="eyebrow">ატვირთვის გზა</p>
-              <ol>
-                <li>წაიკითხე brief ბოლომდე.</li>
-                <li>ჯერ HTML სტრუქტურა ააწყე.</li>
-                <li>შემდეგ გადაამოწმე ბრაუზერში.</li>
-                <li>ბოლოს commit და push გააკეთე.</li>
-              </ol>
-            </article>
-
-            <article class="support-panel">
-              <p class="eyebrow">მენტორის რჩევა</p>
-              <button class="secondary-button wide" type="button" id="mentor-tip">
-                რჩევის ჩვენება
-              </button>
-              <p class="support-tip" id="mentor-tip-text">
-                მისიის ბარათზე გადადი და აქ შესაბამისი რჩევა გამოჩნდება.
-              </p>
-            </article>
-          </aside>
-        </section>
-
-        <section class="section-block" id="quiz-zone">
-          <div class="section-heading left">
-            <div>
-              <p class="eyebrow">ცოდნის შემოწმება</p>
-              <h2>ქვიზების ზონა</h2>
-            </div>
-          </div>
-          <div class="quiz-grid" id="quiz-grid"></div>
-        </section>
-
         <section class="section-block" id="resources">
-          <div class="section-heading left">
+          <div class="section-heading">
             <div>
-              <p class="eyebrow">სასწავლო რესურსები</p>
+              <p class="eyebrow">სასწავლო მასალა</p>
               <h2>რესურსების ბიბლიოთეკა</h2>
             </div>
           </div>
           <div class="resource-grid" id="resource-grid"></div>
         </section>
+
+        <section class="section-block split-grid" id="help">
+          <div>
+            <div class="section-heading left">
+              <div>
+                <p class="eyebrow">დახმარება</p>
+                <h2>Help Center</h2>
+              </div>
+            </div>
+            <div class="accordion-list" id="help-accordion"></div>
+          </div>
+          <article class="mentor-note" id="mentor-note">
+            <p class="eyebrow">მენტორის შენიშვნა</p>
+            <h3>პირველ ეტაპზე სისუფთავე და სტრუქტურა უფრო მნიშვნელოვანია.</h3>
+            <p>
+              თუ გვერდი არ მუშაობს, ჯერ გადაამოწმე path-ები, დაუხურავი ტეგები და
+              ფაილის სახელები. ამ სამი პუნქტიდან მოდის პრობლემების დიდი ნაწილი.
+            </p>
+            <button class="secondary-button wide" type="button" id="mentor-tip">
+              მენტორის რჩევა
+            </button>
+            <p class="support-tip" id="mentor-tip-text">
+              მისიის ბარათზე გადადი და აქ შესაბამისი რჩევა გამოჩნდება.
+            </p>
+          </article>
+        </section>
+
+        <section class="section-block" id="quiz-zone">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Knowledge Check</p>
+              <h2>ქვიზების ზონა</h2>
+            </div>
+          </div>
+          <div class="quiz-grid" id="quiz-grid"></div>
+        </section>
       </main>
+
+      <aside class="right-rail">
+        <article class="rail-card profile-card">
+          <p class="eyebrow">Course Dashboard</p>
+          <h2 id="repo-title"></h2>
+          <p id="repo-text"></p>
+          <a
+            class="primary-button wide"
+            href="https://github.com/maribostashvili-93/student-homework-mission-control"
+            target="_blank"
+            rel="noreferrer"
+          >
+            GitHub Repo
+          </a>
+        </article>
+
+        <article class="rail-card">
+          <div class="rail-heading">
+            <h3>Upcoming</h3>
+            <span class="status-pill live">Live</span>
+          </div>
+          <div class="upcoming-list" id="upcoming-list"></div>
+        </article>
+
+        <article class="rail-card">
+          <div class="rail-heading">
+            <h3>Quick Access</h3>
+          </div>
+          <div class="quick-links">
+            <a href="README.md">README</a>
+            <a href="assets/Session 3 - Git _ GitHub _ GitHub Classroom.pdf">GitHub PDF</a>
+            <a href="assets/Intro to Web Dev.pptx (1).pdf">Intro PDF</a>
+          </div>
+        </article>
+      </aside>
     </div>
 
     <aside class="help-drawer" id="help-drawer" aria-hidden="true">
@@ -228,7 +208,7 @@
       </div>
       <div class="drawer-content">
         <p>
-          კარგი workflow ასეთია: brief, სტრუქტურა, assets, preview, cleanup, push.
+          კარგი workflow ასეთია: brief, HTML სტრუქტურა, assets, preview, commit, push.
         </p>
         <ul id="drawer-help-list"></ul>
       </div>

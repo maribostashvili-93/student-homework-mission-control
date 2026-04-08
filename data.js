@@ -270,6 +270,26 @@ window.COURSE_DATA = {
       title: "ატვირთვის სწრაფი ჩეკლისტი",
       text: "სტრუქტურა, assets, preview, commit, push.",
       link: "#repo-guide"
+    },
+    {
+      title: "Intro to Web Dev",
+      text: "საწყისი სასწავლო PDF ვებ-დეველოპმენტის შესავლით.",
+      link: "assets/Intro to Web Dev.pptx (1).pdf"
+    },
+    {
+      title: "Git / GitHub Classroom",
+      text: "სასწავლო ფაილი Git-ის, GitHub-ის და Classroom-ის გამოყენებაზე.",
+      link: "assets/Session 3 - Git _ GitHub _ GitHub Classroom.pdf"
+    },
+    {
+      title: "Semantic HTML და Advanced Elements",
+      text: "სასწავლო პრეზენტაცია semantic HTML-ის და უფრო რთული ელემენტების შესახებ.",
+      link: "assets/Structuring_Content_with_Semantic_HTML_and_Advanced_Elements.pptx"
+    },
+    {
+      title: "Audio / Video / Iframe მასალა",
+      text: "მედია ელემენტებზე დამატებითი სასწავლო ფაილი.",
+      link: "assets/HTML_audio_video_iframe.pptx"
     }
   ],
   onboarding: [
