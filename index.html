@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ka">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>კურსის მისიის პანელი</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand-mark">
+          <span class="brand-icon">MC</span>
+          <div>
+            <p class="eyebrow">სტუდენტური პლატფორმა</p>
+            <h1>მისიის კონტროლი</h1>
+          </div>
+        </div>
+        <nav class="sidebar-nav">
+          <a href="#home">მთავარი</a>
+          <a href="#missions">მისიები</a>
+          <a href="#help">დახმარება</a>
+          <a href="#quiz-zone">ქვიზები</a>
+          <a href="#resources">რესურსები</a>
+          <a href="#progress">პროგრესი</a>
+        </nav>
+        <div class="sidebar-card">
+          <p class="eyebrow">პირველი შესვლა?</p>
+          <h2>სწრაფი სტარტი</h2>
+          <ul id="onboarding-list"></ul>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <button class="ghost-button" type="button" id="help-toggle">
+            სწრაფი დახმარება
+          </button>
+          <div class="topbar-info">
+            <span class="status-pill live">კურსი აქტიურია</span>
+            <span class="status-pill">6 მისია</span>
+          </div>
+        </header>
+
+        <section class="hero-panel" id="home">
+          <div class="hero-copy">
+            <p class="eyebrow">HTML / CSS მისიის დაფა</p>
+            <h2>დავალებები გახადე უფრო მარტივი, გასაგები და მოტივაციური.</h2>
+            <p class="hero-text" id="hero-welcome"></p>
+            <div class="hero-actions">
+              <a class="primary-button" href="#missions">მისიების ნახვა</a>
+              <a class="secondary-button" href="#quiz-zone">ქვიზის დაწყება</a>
+            </div>
+            <div class="hero-badges">
+              <span>GitHub ბმულები</span>
+              <span>ქართული ინტერფეისი</span>
+              <span>მოტივაციური პროგრესი</span>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <div class="orbit-card">
+              <p>მისიის ტრეკერი</p>
+              <strong id="hero-progress-text">0 / 0 დასრულებული</strong>
+              <div class="progress-track large">
+                <span id="hero-progress-bar"></span>
+              </div>
+              <div class="orbit-points">
+                <span>HTML</span>
+                <span>GitHub</span>
+                <span>Projects</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="repo-banner" id="repo-guide">
+          <div>
+            <p class="eyebrow">Repo Setup</p>
+            <h2 id="repo-title"></h2>
+            <p id="repo-text"></p>
+          </div>
+          <a class="secondary-button" href="README.md">README გახსნა</a>
+        </section>
+
+        <section class="overview-grid" id="progress">
+          <article class="metric-card">
+            <p class="eyebrow">დასრულებული</p>
+            <h3 id="completed-count">0</h3>
+            <p>მისია უკვე დახურულია</p>
+          </article>
+          <article class="metric-card">
+            <p class="eyebrow">აქტიური</p>
+            <h3 id="pending-count">0</h3>
+            <p>მისია ჯერ კიდევ სამუშაოშია</p>
+          </article>
+          <article class="metric-card">
+            <p class="eyebrow">ფოკუსი</p>
+            <h3 id="active-track">ვარჯიში</h3>
+            <p>შემდეგი ნაბიჯი ყველაზე მნიშვნელოვანია</p>
+          </article>
+          <article class="metric-card">
+            <p class="eyebrow">ჯილდოები</p>
+            <div class="badge-row">
+              <span>★</span>
+              <span>▲</span>
+              <span>■</span>
+            </div>
+            <p>დასრულებულ მისიებზე აგროვე ნიშნები</p>
+          </article>
+        </section>
+
+        <section class="section-block" id="missions">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">დავალებები</p>
+              <h2>მისიის დაფა</h2>
+            </div>
+            <div class="mission-tools">
+              <label class="search-field">
+                <span>ძებნა</span>
+                <input
+                  type="search"
+                  id="mission-search"
+                  placeholder="იპოვე მისია ან თემა"
+                />
+              </label>
+              <label class="filter-field">
+                <span>ფილტრი</span>
+                <select id="mission-filter">
+                  <option value="all">ყველა სტატუსი</option>
+                  <option value="დასრულებული">დასრულებული</option>
+                  <option value="მუშაობაში">მუშაობაში</option>
+                  <option value="მოლოდინში">მოლოდინში</option>
+                </select>
+              </label>
+            </div>
+          </div>
+          <div class="mission-grid" id="mission-grid"></div>
+        </section>
+
+        <section class="section-block split-layout" id="help">
+          <div>
+            <div class="section-heading left">
+              <div>
+                <p class="eyebrow">მხარდაჭერა</p>
+                <h2>დახმარების ცენტრი</h2>
+              </div>
+            </div>
+            <div class="accordion-list" id="help-accordion"></div>
+            <article class="mentor-note" id="mentor-note">
+              <p class="eyebrow">მენტორის შენიშვნა</p>
+              <h3>პროგრესი უფრო მნიშვნელოვანია, ვიდრე იდეალურობა.</h3>
+              <p>
+                თუ რამე გაფუჭდა, ერთი კონკრეტული პრობლემა გამოყავი და ჯერ ის
+                მოაგვარე. ეს ბევრად სწორი მიდგომაა დამწყებისთვის.
+              </p>
+            </article>
+          </div>
+          <aside class="support-panel">
+            <p class="eyebrow">ატვირთვის გზა</p>
+            <ol>
+              <li>წაიკითხე brief ბოლომდე.</li>
+              <li>ჯერ HTML სტრუქტურა ააწყე.</li>
+              <li>ბრაუზერში გადაამოწმე შედეგი.</li>
+              <li>შემდეგ commit და push გააკეთე.</li>
+            </ol>
+            <button class="secondary-button wide" type="button" id="mentor-tip">
+              მენტორის რჩევა
+            </button>
+            <p class="support-tip" id="mentor-tip-text">
+              მისიის ბარათზე გადადი და აქ შესაბამისი რჩევა გამოჩნდება.
+            </p>
+          </aside>
+        </section>
+
+        <section class="section-block" id="quiz-zone">
+          <div class="section-heading left">
+            <div>
+              <p class="eyebrow">ცოდნის შემოწმება</p>
+              <h2>ქვიზების ზონა</h2>
+            </div>
+          </div>
+          <div class="quiz-grid" id="quiz-grid"></div>
+        </section>
+
+        <section class="section-block" id="resources">
+          <div class="section-heading left">
+            <div>
+              <p class="eyebrow">სასწავლო რესურსები</p>
+              <h2>რესურსების ბიბლიოთეკა</h2>
+            </div>
+          </div>
+          <div class="resource-grid" id="resource-grid"></div>
+        </section>
+      </main>
+    </div>
+
+    <aside class="help-drawer" id="help-drawer" aria-hidden="true">
+      <div class="drawer-header">
+        <div>
+          <p class="eyebrow">სწრაფი დახმარება</p>
+          <h2>სტარტის პაკეტი</h2>
+        </div>
+        <button class="drawer-close" type="button" id="help-close">X</button>
+      </div>
+      <div class="drawer-content">
+        <p>
+          კარგი workflow ასეთია: brief, სტრუქტურა, assets, preview, cleanup, push.
+        </p>
+        <ul id="drawer-help-list"></ul>
+      </div>
+    </aside>
+
+    <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

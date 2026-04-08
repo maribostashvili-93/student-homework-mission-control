@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ka">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>მისიის დეტალები</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="details-body">
+    <main class="details-shell" id="details-shell">
+      <a class="back-link" href="index.html#missions">&larr; დაბრუნება მისიების დაფაზე</a>
+      <section class="details-hero">
+        <div>
+          <p class="eyebrow" id="details-category">მისია</p>
+          <h1 id="details-title">მისია ვერ მოიძებნა</h1>
+          <p class="details-summary" id="details-summary">
+            მოთხოვნილი დავალების დეტალები ვერ ჩაიტვირთა.
+          </p>
+        </div>
+        <div class="details-actions">
+          <a class="primary-button" id="details-open" href="index.html">
+            დავალების გახსნა
+          </a>
+          <a class="secondary-button" href="index.html#help">დახმარება</a>
+        </div>
+      </section>
+
+      <section class="details-grid">
+        <article class="details-card">
+          <p class="eyebrow">სასწავლო მიზანი</p>
+          <h2>რა უნდა ისწავლო</h2>
+          <p id="details-goal"></p>
+        </article>
+        <article class="details-card">
+          <p class="eyebrow">მოკლე ახსნა</p>
+          <h2>მისიის brief</h2>
+          <p id="details-instructions"></p>
+        </article>
+      </section>
+
+      <section class="details-grid long">
+        <article class="details-card">
+          <p class="eyebrow">ნაბიჯები</p>
+          <h2>როგორ შეასრულო</h2>
+          <ol id="details-steps"></ol>
+        </article>
+        <article class="details-card">
+          <p class="eyebrow">მოთხოვნები</p>
+          <h2>რა არის აუცილებელი</h2>
+          <ul id="details-requirements"></ul>
+        </article>
+      </section>
+
+      <section class="details-grid">
+        <article class="details-card">
+          <p class="eyebrow">ბონუსი</p>
+          <h2>თუ გინდა მეტიც</h2>
+          <p id="details-bonus"></p>
+        </article>
+        <article class="details-card">
+          <p class="eyebrow">Preview</p>
+          <h2>რას ააშენებ</h2>
+          <div class="preview-pill-list" id="details-preview"></div>
+        </article>
+      </section>
+
+      <section class="details-grid">
+        <article class="details-card">
+          <p class="eyebrow">რესურსები</p>
+          <h2>სასარგებლო მასალა</h2>
+          <ul id="details-resources"></ul>
+        </article>
+        <article class="details-card">
+          <p class="eyebrow">მეტამონაცემები</p>
+          <h2>სტატუსი და საქაღალდე</h2>
+          <div class="meta-list">
+            <div><span>სტატუსი</span><strong id="details-status"></strong></div>
+            <div><span>სირთულე</span><strong id="details-difficulty"></strong></div>
+            <div><span>დედლაინი</span><strong id="details-due"></strong></div>
+            <div><span>ფოლდერი</span><strong id="details-folder"></strong></div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <script src="data.js"></script>
+    <script src="assignment.js"></script>
+  </body>
+</html>
