@@ -13,59 +13,53 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <div class="app-shell">
-      <aside class="sidebar">
+    <div class="page-shell">
+      <header class="site-header" id="home">
         <div class="brand-mark">
           <span class="brand-icon">MC</span>
           <div>
-            <p class="eyebrow">სტუდენტური პლატფორმა</p>
+            <p class="eyebrow">Student Mission Platform</p>
             <h1>მისიის კონტროლი</h1>
           </div>
         </div>
-        <nav class="sidebar-nav">
-          <a href="#home">მთავარი</a>
+
+        <nav class="top-nav">
           <a href="#missions">მისიები</a>
           <a href="#help">დახმარება</a>
           <a href="#quiz-zone">ქვიზები</a>
           <a href="#resources">რესურსები</a>
           <a href="#progress">პროგრესი</a>
         </nav>
-        <div class="sidebar-card">
-          <p class="eyebrow">პირველი შესვლა?</p>
-          <h2>სწრაფი სტარტი</h2>
-          <ul id="onboarding-list"></ul>
-        </div>
-      </aside>
 
-      <main class="main-content">
-        <header class="topbar">
+        <div class="header-actions">
+          <span class="status-pill live">კურსი აქტიურია</span>
           <button class="ghost-button" type="button" id="help-toggle">
             სწრაფი დახმარება
           </button>
-          <div class="topbar-info">
-            <span class="status-pill live">კურსი აქტიურია</span>
-            <span class="status-pill">6 მისია</span>
-          </div>
-        </header>
+        </div>
+      </header>
 
-        <section class="hero-panel" id="home">
+      <main class="main-content">
+        <section class="hero-panel">
           <div class="hero-copy">
-            <p class="eyebrow">HTML / CSS მისიის დაფა</p>
-            <h2>დავალებები გახადე უფრო მარტივი, გასაგები და მოტივაციური.</h2>
+            <p class="eyebrow">HTML / CSS Launch Control</p>
+            <h2>დავალებების პლატფორმა, რომელიც მართლა პროდუქტს ჰგავს.</h2>
             <p class="hero-text" id="hero-welcome"></p>
             <div class="hero-actions">
-              <a class="primary-button" href="#missions">მისიების ნახვა</a>
-              <a class="secondary-button" href="#quiz-zone">ქვიზის დაწყება</a>
+              <a class="primary-button" href="#missions">მისიების გახსნა</a>
+              <a class="secondary-button" href="#repo-guide">რეპოს ნახვა</a>
             </div>
             <div class="hero-badges">
               <span>GitHub ბმულები</span>
-              <span>ქართული ინტერფეისი</span>
-              <span>მოტივაციური პროგრესი</span>
+              <span>დეტალური აღწერები</span>
+              <span>ქვიზები</span>
+              <span>სტუდენტური დახმარება</span>
             </div>
           </div>
-          <div class="hero-visual">
-            <div class="orbit-card">
-              <p>მისიის ტრეკერი</p>
+
+          <div class="hero-side">
+            <article class="hero-card hero-card-primary">
+              <p class="eyebrow">მისიის ტრეკერი</p>
               <strong id="hero-progress-text">0 / 0 დასრულებული</strong>
               <div class="progress-track large">
                 <span id="hero-progress-bar"></span>
@@ -75,43 +69,59 @@
                 <span>GitHub</span>
                 <span>Projects</span>
               </div>
-            </div>
+            </article>
+
+            <article class="hero-card hero-card-secondary">
+              <p class="eyebrow">სწრაფი სტარტი</p>
+              <h3>პირველად ხარ აქ?</h3>
+              <ul id="onboarding-list"></ul>
+            </article>
           </div>
         </section>
 
         <section class="repo-banner" id="repo-guide">
-          <div>
-            <p class="eyebrow">Repo Setup</p>
+          <div class="repo-copy">
+            <p class="eyebrow">Repository</p>
             <h2 id="repo-title"></h2>
             <p id="repo-text"></p>
           </div>
-          <a class="secondary-button" href="README.md">README გახსნა</a>
+          <div class="repo-actions">
+            <a class="secondary-button" href="README.md">README</a>
+            <a
+              class="primary-button"
+              href="https://github.com/maribostashvili-93/student-homework-mission-control"
+              target="_blank"
+              rel="noreferrer"
+            >
+              GitHub Repo
+            </a>
+          </div>
         </section>
 
         <section class="overview-grid" id="progress">
           <article class="metric-card">
             <p class="eyebrow">დასრულებული</p>
             <h3 id="completed-count">0</h3>
-            <p>მისია უკვე დახურულია</p>
+            <p>უკვე დახურული მისია</p>
           </article>
           <article class="metric-card">
             <p class="eyebrow">აქტიური</p>
             <h3 id="pending-count">0</h3>
-            <p>მისია ჯერ კიდევ სამუშაოშია</p>
+            <p>ჯერ კიდევ შესასრულებელი ამოცანა</p>
           </article>
           <article class="metric-card">
             <p class="eyebrow">ფოკუსი</p>
             <h3 id="active-track">ვარჯიში</h3>
-            <p>შემდეგი ნაბიჯი ყველაზე მნიშვნელოვანია</p>
+            <p>ახლა ყველაზე მნიშვნელოვანი მიმართულება</p>
           </article>
           <article class="metric-card">
-            <p class="eyebrow">ჯილდოები</p>
+            <p class="eyebrow">მარშრუტი</p>
             <div class="badge-row">
-              <span>★</span>
-              <span>▲</span>
-              <span>■</span>
+              <span>01</span>
+              <span>04</span>
+              <span>06</span>
             </div>
-            <p>დასრულებულ მისიებზე აგროვე ნიშნები</p>
+            <p>პირველი ნაბიჯიდან ფინალურ პროექტამდე</p>
           </article>
         </section>
 
@@ -144,8 +154,8 @@
           <div class="mission-grid" id="mission-grid"></div>
         </section>
 
-        <section class="section-block split-layout" id="help">
-          <div>
+        <section class="section-block support-layout" id="help">
+          <div class="help-column">
             <div class="section-heading left">
               <div>
                 <p class="eyebrow">მხარდაჭერა</p>
@@ -155,27 +165,34 @@
             <div class="accordion-list" id="help-accordion"></div>
             <article class="mentor-note" id="mentor-note">
               <p class="eyebrow">მენტორის შენიშვნა</p>
-              <h3>პროგრესი უფრო მნიშვნელოვანია, ვიდრე იდეალურობა.</h3>
+              <h3>პროგრესი მნიშვნელოვანია, არა იდეალური კოდი პირველივე ცდაზე.</h3>
               <p>
-                თუ რამე გაფუჭდა, ერთი კონკრეტული პრობლემა გამოყავი და ჯერ ის
-                მოაგვარე. ეს ბევრად სწორი მიდგომაა დამწყებისთვის.
+                თუ რაღაც არ გამოდის, ჯერ path-ები, tag-ები და ფაილის სახელები
+                გადაამოწმე. დამწყების ყველაზე ხშირი შეცდომები ზუსტად აქ ხდება.
               </p>
             </article>
           </div>
-          <aside class="support-panel">
-            <p class="eyebrow">ატვირთვის გზა</p>
-            <ol>
-              <li>წაიკითხე brief ბოლომდე.</li>
-              <li>ჯერ HTML სტრუქტურა ააწყე.</li>
-              <li>ბრაუზერში გადაამოწმე შედეგი.</li>
-              <li>შემდეგ commit და push გააკეთე.</li>
-            </ol>
-            <button class="secondary-button wide" type="button" id="mentor-tip">
-              მენტორის რჩევა
-            </button>
-            <p class="support-tip" id="mentor-tip-text">
-              მისიის ბარათზე გადადი და აქ შესაბამისი რჩევა გამოჩნდება.
-            </p>
+
+          <aside class="support-column">
+            <article class="support-panel">
+              <p class="eyebrow">ატვირთვის გზა</p>
+              <ol>
+                <li>წაიკითხე brief ბოლომდე.</li>
+                <li>ჯერ HTML სტრუქტურა ააწყე.</li>
+                <li>შემდეგ გადაამოწმე ბრაუზერში.</li>
+                <li>ბოლოს commit და push გააკეთე.</li>
+              </ol>
+            </article>
+
+            <article class="support-panel">
+              <p class="eyebrow">მენტორის რჩევა</p>
+              <button class="secondary-button wide" type="button" id="mentor-tip">
+                რჩევის ჩვენება
+              </button>
+              <p class="support-tip" id="mentor-tip-text">
+                მისიის ბარათზე გადადი და აქ შესაბამისი რჩევა გამოჩნდება.
+              </p>
+            </article>
           </aside>
         </section>
 
